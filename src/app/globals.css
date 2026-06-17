@@ -1,26 +1,166 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ===== 设计令牌 ===== */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-void: #000000;
+  --color-deep-space: #020405;
+  --color-ink: #0a0f14;
+  --color-jade: #7a9a8a;
+  --color-jade-light: #c4d4c8;
+  --color-moonlight: #e8efe8;
+  --color-star: #a8c8b8;
+
+  --font-tao: "Ma Shan Zheng", serif;
+  --font-body: "Noto Serif SC", serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 4s ease-in-out infinite;
+  --animate-drift: drift 20s linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ===== 基础样式 ===== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(122, 154, 138, 0.2) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 4px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(122, 154, 138, 0.2);
+  border-radius: 9999px;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis 控制滚动 */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), "Noto Serif SC", serif;
+  background: #000000;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 选择文字样式 */
+::selection {
+  background: rgba(122, 154, 138, 0.2);
+  color: #e8efe8;
+}
+
+/* ===== 动画关键帧 ===== */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.05;
+  }
+  50% {
+    opacity: 0.12;
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    transform: translateX(2%) translateY(-1%);
+  }
+  50% {
+    transform: translateX(0) translateY(-2%);
+  }
+  75% {
+    transform: translateX(-2%) translateY(-1%);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+/* ===== 工具类 ===== */
+/* 径向渐变背景 */
+.bg-radial {
+  background: radial-gradient(
+    ellipse at center,
+    var(--tw-gradient-from) 0%,
+    var(--tw-gradient-via) 50%,
+    var(--tw-gradient-to) 100%
+  );
+}
+
+/* 文字渐变 */
+.text-gradient {
+  background: linear-gradient(to bottom, #ffffff, #c4d4c8, #7a9a8a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 玻璃拟态 */
+.glass {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.glass-hover:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(122, 154, 138, 0.2);
+}
+
+/* 光晕 */
+.glow-jade {
+  box-shadow: 0 0 30px rgba(122, 154, 138, 0.15), 0 0 60px rgba(122, 154, 138, 0.05);
+}
+
+.glow-text {
+  text-shadow: 0 0 20px rgba(122, 154, 138, 0.3);
+}
+
+/* 水墨点 */
+.ink-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(122, 154, 138, 0.4) 0%,
+    rgba(196, 212, 200, 0.1) 40%,
+    transparent 70%
+  );
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none;
+  }
+}
+
+/* 减少动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
