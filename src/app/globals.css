@@ -94,6 +94,80 @@ body {
   }
 }
 
+/* 仪式感动画 */
+@keyframes ceremony-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+@keyframes cloud-drift {
+  0% {
+    transform: translateX(0) translateY(0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(-50px) translateY(-30px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes ink-spread {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.03;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.06;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.03;
+  }
+}
+
+@keyframes bagua-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes particle-burst {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes text-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
 /* ===== 工具类 ===== */
 /* 径向渐变背景 */
 .bg-radial {
@@ -145,6 +219,52 @@ body {
     rgba(196, 212, 200, 0.1) 40%,
     transparent 70%
   );
+}
+
+/* 仪式感动画工具类 */
+.ceremony-pulse {
+  animation: ceremony-pulse 3s ease-in-out infinite;
+}
+
+.cloud-drift {
+  animation: cloud-drift 4s ease-out infinite;
+}
+
+.ink-spread {
+  animation: ink-spread 8s ease-in-out infinite;
+}
+
+.bagua-spin {
+  animation: bagua-rotate 20s linear infinite;
+}
+
+/* 文字微光效果 */
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: text-shimmer 3s linear infinite;
+}
+
+/* 输入框聚焦光晕 */
+.input-glow:focus {
+  box-shadow: 0 0 40px rgba(122, 154, 138, 0.1), 0 0 80px rgba(122, 154, 138, 0.05);
+}
+
+/* 按钮悬停上浮 */
+.btn-float {
+  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.btn-float:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(122, 154, 138, 0.1);
 }
 
 /* ===== 响应式 ===== */

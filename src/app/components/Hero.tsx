@@ -22,7 +22,7 @@ export default function Hero() {
 
   const scrollToNext = () => {
     document
-      .getElementById("what-is-tao")
+      .getElementById("ai-oracle")
       ?.scrollIntoView({ behavior: "smooth" });
   };
 

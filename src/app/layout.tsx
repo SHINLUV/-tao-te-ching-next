@@ -2,34 +2,37 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "道德经 · 玄之又玄 — Tao Te Ching",
+  title: "道德经 · 问道 — AI道家智慧指引",
   description:
-    "沉浸式探索《道德经》81章的智慧。太极粒子宇宙、81章知识星球、道家智慧神谕——向世界弘扬中国道教文化。The Tao that can be spoken is not the eternal Tao.",
+    "以《道德经》智慧解答人生困惑。AI问道、道家灵签、每日道语——东方哲学遇见未来科技。The Tao that can be spoken is not the eternal Tao.",
   keywords: [
     "道德经",
     "Tao Te Ching",
+    "AI问道",
+    "道家智慧",
     "老子",
     "Lao Tzu",
     "道教",
     "Taoism",
-    "道家",
+    "灵签",
+    "每日道语",
     "东方哲学",
     "冥想",
-    "智慧",
     "中国文化",
+    "AI oracle",
   ],
   openGraph: {
-    title: "道德经 · 玄之又玄 — Tao Te Ching",
+    title: "道德经 · 问道 — AI道家智慧指引",
     description:
-      "沉浸式探索《道德经》81章的智慧。The Tao that can be spoken is not the eternal Tao.",
+      "以《道德经》智慧解答人生困惑。AI问道、道家灵签、每日道语——东方哲学遇见未来科技。",
     type: "website",
     locale: "zh_CN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "道德经 · 玄之又玄",
+    title: "道德经 · 问道 — AI道家智慧",
     description:
-      "沉浸式探索《道德经》81章的智慧。The Tao that can be spoken is not the eternal Tao.",
+      "以《道德经》智慧解答人生困惑。AI问道、道家灵签、每日道语——东方哲学遇见未来科技。",
   },
   robots: "index, follow",
 };

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { chapters } from "@/lib/chapters";
 import type { Chapter } from "@/lib/chapters";
 import SectionTitle from "./shared/SectionTitle";
+import { generateShareCard, downloadCard } from "@/lib/shareCard";
 
 export default function DailyQuote() {
   const [quote, setQuote] = useState<{
@@ -12,10 +13,10 @@ export default function DailyQuote() {
     chapter: Chapter;
   } | null>(null);
   const [copied, setCopied] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const generateQuote = () => {
     const chapter = chapters[Math.floor(Math.random() * chapters.length)];
-    // 取第一句作为金句
     const firstSentence = chapter.chinese.split("。")[0] + "。";
     setQuote({ text: firstSentence, chapter });
     setCopied(false);
@@ -29,7 +30,7 @@ export default function DailyQuote() {
     if (!quote) return;
     try {
       await navigator.clipboard.writeText(
-        `${quote.text}\n\n—— 《道德经》第${quote.chapter.id}章 · ${quote.chapter.chineseTitle}`
+        `${quote.text}\n\n—— 《道德经》第${quote.chapter.id}章 · ${quote.chapter.chineseTitle}\n\n#道德经 #TaoTeChing`
       );
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -44,7 +45,7 @@ export default function DailyQuote() {
     try {
       if (navigator.share) {
         await navigator.share({
-          title: "今日道",
+          title: "每日道语",
           text: shareText,
         });
       } else {
@@ -55,6 +56,25 @@ export default function DailyQuote() {
     } catch {
       // fallback
     }
+  };
+
+  const handleGenerateCard = async () => {
+    if (!quote) return;
+    setIsDownloading(true);
+    try {
+      const blob = await generateShareCard({
+        type: "daily",
+        chineseText: quote.text,
+        englishText: quote.chapter.english.split(".")[0] + ".",
+        chapterNumber: quote.chapter.id,
+        chapterTitle: quote.chapter.chineseTitle,
+        interpretation: quote.chapter.interpretation.slice(0, 120) + "...",
+      });
+      downloadCard(blob, `每日道语-第${quote.chapter.id}章-${quote.chapter.chineseTitle}.png`);
+    } catch (e) {
+      console.error("生成分享卡片失败", e);
+    }
+    setIsDownloading(false);
   };
 
   if (!quote) return null;
@@ -98,7 +118,7 @@ export default function DailyQuote() {
 
       <div className="max-w-3xl mx-auto relative z-10 text-center">
         <SectionTitle
-          chinese="每日一句"
+          chinese="每日道语"
           english="Tao of the Day"
           subtitle="让道德经的智慧，陪伴你每一天"
         />
@@ -127,7 +147,7 @@ export default function DailyQuote() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="flex items-center justify-center gap-4"
+              className="flex items-center justify-center gap-4 mb-4"
             >
               <span className="w-8 h-px bg-[#7a9a8a]/30" />
               <span className="text-sm text-[#7a9a8a]/50">
@@ -135,11 +155,21 @@ export default function DailyQuote() {
               </span>
               <span className="w-8 h-px bg-[#7a9a8a]/30" />
             </motion.div>
+
+            {/* 章节解释摘要 */}
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.9 }}
+              className="text-xs text-[#7a9a8a]/25 max-w-md mx-auto leading-relaxed"
+            >
+              {quote.chapter.interpretation.slice(0, 100)}...
+            </motion.p>
           </motion.div>
         </AnimatePresence>
 
         {/* 操作按钮 */}
-        <div className="flex justify-center gap-4 mt-12">
+        <div className="flex justify-center gap-4 mt-12 flex-wrap">
           <button
             onClick={generateQuote}
             className="px-8 py-3 rounded-full text-sm bg-white/[0.03] border border-white/[0.06] text-white/60 hover:text-white hover:border-[#7a9a8a]/30 transition-all"
@@ -157,6 +187,13 @@ export default function DailyQuote() {
             className="px-8 py-3 rounded-full text-sm bg-white/[0.03] border border-white/[0.06] text-white/60 hover:text-white hover:border-[#7a9a8a]/30 transition-all"
           >
             📤 分享
+          </button>
+          <button
+            onClick={handleGenerateCard}
+            disabled={isDownloading}
+            className="px-8 py-3 rounded-full text-sm bg-white/[0.05] border border-[#7a9a8a]/20 text-[#c4d4c8] hover:bg-[#7a9a8a]/10 hover:border-[#7a9a8a]/40 transition-all disabled:opacity-50"
+          >
+            {isDownloading ? "生成中..." : "🖼️ 生成海报"}
           </button>
         </div>
       </div>
