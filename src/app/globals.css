@@ -1,18 +1,33 @@
 @import "tailwindcss";
 
-/* ===== 设计令牌 ===== */
+/* ===== DaoFlow 设计令牌 v2 — 现代东方极简 ===== */
 @theme inline {
-  --color-void: #000000;
-  --color-deep-space: #020405;
-  --color-ink: #0a0f14;
-  --color-jade: #7a9a8a;
-  --color-jade-light: #c4d4c8;
-  --color-moonlight: #e8efe8;
-  --color-star: #a8c8b8;
+  /* 背景 */
+  --color-bg-base: #0b0b0a;
+  --color-bg-surface: #111110;
+  --color-bg-raised: #191918;
 
+  /* 边框 */
+  --color-border-subtle: rgba(255, 255, 255, 0.05);
+  --color-border-default: rgba(255, 255, 255, 0.08);
+  --color-border-active: rgba(122, 154, 138, 0.25);
+
+  /* 文字 */
+  --color-text-primary: #e8e4df;
+  --color-text-secondary: #96918a;
+  --color-text-muted: #5e5b56;
+  --color-text-disabled: #3a3734;
+
+  /* 强调 */
+  --color-accent: #7a9a8a;
+  --color-accent-light: #c4d4c8;
+  --color-accent-warm: #b8a080;
+
+  /* 字体 */
   --font-tao: "Ma Shan Zheng", serif;
   --font-body: "Noto Serif SC", serif;
 
+  /* 动画 */
   --animate-float: float 6s ease-in-out infinite;
   --animate-glow: glow 4s ease-in-out infinite;
   --animate-drift: drift 20s linear infinite;
@@ -21,7 +36,7 @@
 /* ===== 基础样式 ===== */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(122, 154, 138, 0.2) transparent;
+  scrollbar-color: rgba(122, 154, 138, 0.15) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -33,7 +48,7 @@
 }
 
 *::-webkit-scrollbar-thumb {
-  background: rgba(122, 154, 138, 0.2);
+  background: rgba(122, 154, 138, 0.15);
   border-radius: 9999px;
 }
 
@@ -43,133 +58,61 @@ html {
 
 body {
   font-family: var(--font-body), "Noto Serif SC", serif;
-  background: #000000;
-  color: #ffffff;
+  background: #0b0b0a;
+  color: #e8e4df;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* 选择文字样式 */
 ::selection {
-  background: rgba(122, 154, 138, 0.2);
-  color: #e8efe8;
+  background: rgba(122, 154, 138, 0.12);
+  color: #e8e4df;
 }
 
 /* ===== 动画关键帧 ===== */
 @keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
 }
 
 @keyframes glow {
-  0%,
-  100% {
-    opacity: 0.05;
-  }
-  50% {
-    opacity: 0.12;
-  }
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.08; }
 }
 
 @keyframes drift {
-  0% {
-    transform: translateX(0) translateY(0);
-  }
-  25% {
-    transform: translateX(2%) translateY(-1%);
-  }
-  50% {
-    transform: translateX(0) translateY(-2%);
-  }
-  75% {
-    transform: translateX(-2%) translateY(-1%);
-  }
-  100% {
-    transform: translateX(0) translateY(0);
-  }
+  0% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(2%) translateY(-1%); }
+  50% { transform: translateX(0) translateY(-2%); }
+  75% { transform: translateX(-2%) translateY(-1%); }
+  100% { transform: translateX(0) translateY(0); }
 }
 
-/* 仪式感动画 */
 @keyframes ceremony-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-  50% {
-    transform: scale(1.05);
-    opacity: 0.8;
-  }
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.05); opacity: 0.6; }
 }
 
 @keyframes cloud-drift {
-  0% {
-    transform: translateX(0) translateY(0) scale(1);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.6;
-  }
-  80% {
-    opacity: 0.6;
-  }
-  100% {
-    transform: translateX(-50px) translateY(-30px) scale(1.5);
-    opacity: 0;
-  }
-}
-
-@keyframes ink-spread {
-  0% {
-    transform: scale(0.8);
-    opacity: 0.03;
-  }
-  50% {
-    transform: scale(1.1);
-    opacity: 0.06;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 0.03;
-  }
+  0% { transform: translateX(0) translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 0.4; }
+  80% { opacity: 0.4; }
+  100% { transform: translateX(-50px) translateY(-30px) scale(1.5); opacity: 0; }
 }
 
 @keyframes bagua-rotate {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes particle-burst {
-  0% {
-    transform: translate(0, 0) scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(var(--tx), var(--ty)) scale(0);
-    opacity: 0;
-  }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 @keyframes text-shimmer {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
 }
 
 /* ===== 工具类 ===== */
-/* 径向渐变背景 */
+
+/* --- 径向渐变背景 --- */
 .bg-radial {
   background: radial-gradient(
     ellipse at center,
@@ -179,49 +122,109 @@ body {
   );
 }
 
-/* 文字渐变 */
+/* --- 文字渐变（仅 Hero 标题使用） --- */
 .text-gradient {
-  background: linear-gradient(to bottom, #ffffff, #c4d4c8, #7a9a8a);
+  background: linear-gradient(to bottom, #e8e4df, #c4d4c8, #7a9a8a);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* 玻璃拟态 */
-.glass {
+/* --- 卡片：默认（信息卡片） --- */
+.card {
+  background: #111110;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: background 300ms, border-color 300ms;
+}
+.card:hover {
+  background: #191918;
+  border-color: rgba(122, 154, 138, 0.25);
+}
+
+/* --- 卡片：高亮（沉思卡、金句卡等需要"亮一点"的卡片） --- */
+.card-highlight {
+  background: rgba(122, 154, 138, 0.04);
+  border: 1px solid rgba(122, 154, 138, 0.12);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+/* --- 按钮：主要操作 --- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(122, 154, 138, 0.2);
+  color: #c4d4c8;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  transition: all 300ms;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(122, 154, 138, 0.35);
+}
+.btn-primary:disabled {
   background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.04);
+  color: #3a3734;
+  cursor: not-allowed;
 }
 
-.glass-hover:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(122, 154, 138, 0.2);
+/* --- 按钮：次要操作 --- */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #96918a;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  transition: all 300ms;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e8e4df;
 }
 
-/* 光晕 */
+/* --- 按钮：Ghost --- */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #5e5b56;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  transition: all 300ms;
+  cursor: pointer;
+}
+.btn-ghost:hover {
+  color: #e8e4df;
+}
+
+/* --- 光晕 --- */
 .glow-jade {
-  box-shadow: 0 0 30px rgba(122, 154, 138, 0.15), 0 0 60px rgba(122, 154, 138, 0.05);
+  box-shadow: 0 0 30px rgba(122, 154, 138, 0.1), 0 0 60px rgba(122, 154, 138, 0.03);
 }
 
 .glow-text {
-  text-shadow: 0 0 20px rgba(122, 154, 138, 0.3);
+  text-shadow: 0 0 20px rgba(122, 154, 138, 0.2);
 }
 
-/* 水墨点 */
-.ink-dot {
-  position: absolute;
-  border-radius: 9999px;
-  background: radial-gradient(
-    circle,
-    rgba(122, 154, 138, 0.4) 0%,
-    rgba(196, 212, 200, 0.1) 40%,
-    transparent 70%
-  );
-}
-
-/* 仪式感动画工具类 */
+/* --- 仪式感动画工具类 --- */
 .ceremony-pulse {
   animation: ceremony-pulse 3s ease-in-out infinite;
 }
@@ -230,21 +233,17 @@ body {
   animation: cloud-drift 4s ease-out infinite;
 }
 
-.ink-spread {
-  animation: ink-spread 8s ease-in-out infinite;
-}
-
 .bagua-spin {
   animation: bagua-rotate 20s linear infinite;
 }
 
-/* 文字微光效果 */
+/* --- 文字微光效果（保留但降强度） --- */
 .text-shimmer {
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.3) 50%,
-    rgba(255, 255, 255, 0.1) 100%
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.06) 100%
   );
   background-size: 200% 100%;
   -webkit-background-clip: text;
@@ -253,18 +252,9 @@ body {
   animation: text-shimmer 3s linear infinite;
 }
 
-/* 输入框聚焦光晕 */
+/* --- 输入框聚焦 --- */
 .input-glow:focus {
-  box-shadow: 0 0 40px rgba(122, 154, 138, 0.1), 0 0 80px rgba(122, 154, 138, 0.05);
-}
-
-/* 按钮悬停上浮 */
-.btn-float {
-  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-.btn-float:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(122, 154, 138, 0.1);
+  box-shadow: 0 0 40px rgba(122, 154, 138, 0.06), 0 0 80px rgba(122, 154, 138, 0.03);
 }
 
 /* ===== 响应式 ===== */
@@ -274,7 +264,6 @@ body {
   }
 }
 
-/* 减少动画偏好 */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

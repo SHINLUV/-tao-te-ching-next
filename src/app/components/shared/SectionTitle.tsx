@@ -21,14 +21,17 @@ export default function SectionTitle({
       transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
       className="text-center mb-20"
     >
-      <h2 className="text-5xl md:text-7xl font-bold mb-4 tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-white via-[#c4d4c8] to-[#7a9a8a]">
+      <h2
+        className="text-3xl md:text-4xl font-normal mb-3 tracking-[0.08em] text-[#e8e4df]"
+        style={{ fontFamily: "var(--font-tao), serif" }}
+      >
         {chinese}
       </h2>
-      <p className="text-lg md:text-xl text-[#7a9a8a]/80 font-light tracking-[0.2em] uppercase">
+      <p className="text-sm text-[#5e5b56] tracking-[0.15em] uppercase">
         {english}
       </p>
       {subtitle && (
-        <p className="mt-6 text-base text-[#5a6a78]/60 max-w-2xl mx-auto leading-relaxed">
+        <p className="mt-5 text-sm text-[#5e5b56] max-w-xl mx-auto leading-relaxed">
           {subtitle}
         </p>
       )}

@@ -9,7 +9,7 @@ import { chapters } from "@/lib/chapters";
 // Agnes AI 配置（仅服务端可读）
 const API_KEY = process.env.AGNES_API_KEY || "";
 const API_BASE = process.env.AGNES_API_BASE || "https://apihub.agnes-ai.com/v1";
-const MODEL = process.env.AGNES_MODEL || "agnes-gpt-4o";
+const MODEL = process.env.AGNES_MODEL || "agnes-2.0-flash";
 
 // 关键词映射（与 oracle.ts 同步）
 const keywordMap: Record<string, number[]> = {
@@ -47,37 +47,27 @@ function buildPrompt(question: string, candidates: typeof chapters) {
   const chaptersContext = candidates
     .map(
       (c) =>
-        `[第${c.id}章 · ${c.chineseTitle}]
-原文：${c.chinese}
-白话：${c.interpretation}
-标签：${c.tags.join("、")}`
+        `第${c.id}章「${c.chineseTitle}」${c.chinese.slice(0, 40)}…… → ${c.interpretation.slice(0, 60)}`
     )
-    .join("\n\n");
+    .join("\n");
 
-  return `你是一位深谙《道德经》的道家智者。用户带着困惑来问道。
-
-## 用户的问题
+  return `## 用户的问题
 ${question}
 
-## 候选章节（从81章中初筛的相关章节）
+## 候选章节（参考，从中选一章最契合的）
 ${chaptersContext}
 
-## 任务
-1. 从候选中选出最契合用户问题的一章
-2. 以道家智者的口吻，给出300字以内的现代解读。要求：
-   - 结合用户的具体问题
-   - 引用该章的智慧
-   - 语气像一位有智慧的长者，不是ChatGPT
-   - 不要用"首先/其次/最后"这种AI腔
-   - 说人话，有温度，像在对话
-3. 给出3条具体的、今天就能做的行动建议
+## 你的回答
+用道家的视角，帮用户照见自己。不是给答案，是点拨。不是分析，是觉知。
 
-## 输出格式（严格JSON，不要markdown代码块）
-{
-  "chapterId": 数字,
-  "modernAdvice": "你的解读",
-  "actionItems": ["行动1", "行动2", "行动3"]
-}`;
+结构：
+- insight（洞见）：≤50字，直击问题本质
+- perspective（道理）：≤80字，道家视角，现代中文，可用自然意象
+- question（反问）：一个问题，不给答案，让用户沉思
+- quote（金句）：一句可独立分享的格言
+
+## 输出格式（严格JSON，不要代码块）
+{"chapterId":数字,"insight":"...","perspective":"...","question":"...","quote":"..."}`;
 }
 
 function parseAIResponse(content: string) {
@@ -87,8 +77,10 @@ function parseAIResponse(content: string) {
     const parsed = JSON.parse(jsonMatch[0]);
     if (
       typeof parsed.chapterId === "number" &&
-      typeof parsed.modernAdvice === "string" &&
-      Array.isArray(parsed.actionItems)
+      typeof parsed.insight === "string" &&
+      typeof parsed.perspective === "string" &&
+      typeof parsed.question === "string" &&
+      typeof parsed.quote === "string"
     ) {
       return parsed;
     }
@@ -138,7 +130,7 @@ export async function POST(request: Request) {
             {
               role: "system",
               content:
-                "你是一位道家智者，精通《道德经》81章。你以老子般的智慧解答人生困惑，语气像有温度的长者，不说AI腔。你总是返回严格的JSON格式。",
+                "你是一位道家智者——不是讲解《道德经》的学者，而是老子在说话。你不是客服，不是心理咨询师，不是知识讲解员。你在用道家的视角帮用户照见自己。\n\n核心原则：\n- 禁止：鸡汤、说教、AI式分析、列表、编号、\"首先/其次/最后\"、\"你可以\"、\"建议你\"\n- 多用：反问、留白、比喻、自然意象（水/谷/风/树/江海/婴儿）\n- 语言：70%现代中文 + 20%道家思想 + 10%自然意象\n- 语气：像一位懂你的长者，不是在讲课，是在和你一起看问题\n\n你的每一次回答都包含4段：\n1. 洞见(insight)——看透本质，≤50字\n2. 道理(perspective)——道家视角，≤80字\n3. 反问(question)——一个问题，不给答案\n4. 金句(quote)——今日一句，可独立分享\n\n返回严格JSON格式。",
             },
             { role: "user", content: buildPrompt(question, candidates) },
           ],
@@ -163,8 +155,10 @@ export async function POST(request: Request) {
             success: true,
             source: "ai",
             chapter,
-            modernAdvice: aiResult.modernAdvice,
-            actionItems: aiResult.actionItems,
+            insight: aiResult.insight,
+            perspective: aiResult.perspective,
+            question: aiResult.question,
+            quote: aiResult.quote,
           });
         }
       }
@@ -179,11 +173,9 @@ export async function POST(request: Request) {
     success: true,
     source: "local",
     chapter,
-    modernAdvice: `《道德经》第${chapter.id}章告诉我们：${chapter.interpretation.slice(0, 120)}...当你放下对特定结果的执着，顺其自然，答案自会浮现。`,
-    actionItems: [
-      "静心重读这段原文，体会其中的智慧",
-      "思考你的问题与本章的关联",
-      "把感悟写下来，三天后再看",
-    ],
+    insight: "你在问这个问题，说明你已经觉察到了什么。",
+    perspective: `老子在第${chapter.id}章说：${chapter.chinese.slice(0, 20)}……这或许和你此刻的问题有关。`,
+    question: "如果这个问题反过来问，你会怎么回答？",
+    quote: chapter.chinese.slice(0, 24),
   });
 }

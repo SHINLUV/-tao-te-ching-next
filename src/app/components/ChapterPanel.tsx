@@ -23,7 +23,7 @@ export default function ChapterPanel({
       onClick={onClose}
     >
       {/* 遮罩 */}
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-md" />
+      <div className="absolute inset-0 bg-[#0b0b0a]/85 backdrop-blur-md" />
 
       {/* 内容 */}
       <motion.div
@@ -32,41 +32,41 @@ export default function ChapterPanel({
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="relative z-10 w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#0a0f14] border border-white/[0.06] p-8 md:p-12"
+        className="relative z-10 w-full max-w-2xl max-h-[85vh] overflow-y-auto card !p-8 md:!p-12"
       >
         {/* 章节号 */}
         <div className="flex items-center gap-4 mb-8">
-          <span className="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-[#7a9a8a]">
+          <span className="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#e8e4df] to-[#7a9a8a]">
             {chapter.id}
           </span>
           <div>
-            <h2 className="text-xl md:text-2xl text-white/90">
+            <h2 className="text-xl md:text-2xl text-[#e8e4df]/90">
               {chapter.chineseTitle}
             </h2>
-            <p className="text-sm text-[#7a9a8a]/50">{chapter.category}</p>
+            <p className="text-sm text-[#5e5b56]">{chapter.category}</p>
           </div>
         </div>
 
         {/* 中文原文 */}
-        <blockquote className="mb-8 p-6 rounded-2xl bg-white/[0.02] border-l-2 border-[#7a9a8a]/30">
-          <p className="text-lg md:text-xl leading-relaxed text-[#c4d4c8]/90 font-light">
+        <blockquote className="mb-8 p-6 card-highlight border-l-2 border-l-[#7a9a8a]/25">
+          <p className="text-lg md:text-xl leading-relaxed text-[#c4d4c8]/80 font-light">
             {chapter.chinese}
           </p>
         </blockquote>
 
         {/* 英文翻译 */}
-        <div className="mb-8 p-6 rounded-2xl bg-white/[0.01]">
-          <p className="text-sm md:text-base leading-relaxed text-white/50 italic">
+        <div className="mb-8 p-6 card">
+          <p className="text-sm md:text-base leading-relaxed text-[#96918a] italic">
             {chapter.english}
           </p>
         </div>
 
         {/* 白话解读 */}
         <div className="mb-8">
-          <h3 className="text-sm uppercase tracking-[0.2em] text-[#7a9a8a]/50 mb-3">
+          <h3 className="text-xs uppercase tracking-[0.2em] text-[#5e5b56] mb-3">
             现代解读
           </h3>
-          <p className="text-sm md:text-base leading-relaxed text-white/70">
+          <p className="text-sm md:text-base leading-relaxed text-[#96918a]">
             {chapter.interpretation}
           </p>
         </div>
@@ -76,7 +76,7 @@ export default function ChapterPanel({
           {chapter.tags.map((tag) => (
             <span
               key={tag}
-              className="px-3 py-1 rounded-full text-xs bg-[#7a9a8a]/10 text-[#7a9a8a]/60 border border-[#7a9a8a]/15"
+              className="px-3 py-1 rounded-full text-xs bg-[#7a9a8a]/8 text-[#7a9a8a]/50 border border-[#7a9a8a]/10"
             >
               {tag}
             </span>
@@ -85,16 +85,10 @@ export default function ChapterPanel({
 
         {/* 操作按钮 */}
         <div className="flex gap-3">
-          <button
-            onClick={onRandom}
-            className="px-6 py-2.5 rounded-full text-sm bg-white/[0.04] border border-white/[0.08] text-white/70 hover:text-white hover:border-[#7a9a8a]/30 transition-all"
-          >
-            ✨ 随机下一章
+          <button onClick={onRandom} className="btn-secondary">
+            随机下一章
           </button>
-          <button
-            onClick={onClose}
-            className="px-6 py-2.5 rounded-full text-sm text-white/30 hover:text-white/50 transition-colors"
-          >
+          <button onClick={onClose} className="btn-ghost">
             关闭
           </button>
         </div>

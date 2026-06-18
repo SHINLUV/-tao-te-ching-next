@@ -14,25 +14,21 @@ function MountainCard({ mountain }: { mountain: Mountain }) {
       layout
       onClick={() => setIsExpanded(!isExpanded)}
       className="group cursor-pointer relative"
-      whileHover={{ y: -8 }}
+      whileHover={{ y: -6 }}
     >
       {/* 云雾悬浮 */}
       <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-full h-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-        <div className="absolute top-0 left-1/4 w-24 h-6 bg-white/[0.03] rounded-full blur-xl" />
-        <div className="absolute top-2 left-1/3 w-20 h-4 bg-white/[0.04] rounded-full blur-lg" />
-        <div className="absolute top-1 right-1/4 w-16 h-5 bg-white/[0.03] rounded-full blur-xl" />
+        <div className="absolute top-0 left-1/4 w-24 h-6 bg-white/[0.02] rounded-full blur-xl" />
+        <div className="absolute top-2 left-1/3 w-20 h-4 bg-white/[0.03] rounded-full blur-lg" />
+        <div className="absolute top-1 right-1/4 w-16 h-5 bg-white/[0.02] rounded-full blur-xl" />
       </div>
 
-      <div
-        className={`p-6 rounded-3xl border transition-all duration-500 ${
-          isExpanded
-            ? "border-[#7a9a8a]/30 bg-white/[0.03]"
-            : "border-white/[0.04] bg-white/[0.01] group-hover:border-[#7a9a8a]/20"
-        }`}
-      >
-        <h3 className="text-2xl text-white/80 mb-1">{mountain.chineseName}</h3>
-        <p className="text-sm text-[#7a9a8a]/50 mb-1">{mountain.name}</p>
-        <div className="flex gap-3 text-xs text-white/20 mb-4">
+      <div className={`card !p-6 transition-all duration-500 ${
+        isExpanded ? "!border-[#7a9a8a]/25 !bg-[#111110]" : ""
+      }`}>
+        <h3 className="text-2xl text-[#e8e4df]/70 mb-1">{mountain.chineseName}</h3>
+        <p className="text-sm text-[#5e5b56] mb-1">{mountain.name}</p>
+        <div className="flex gap-3 text-xs text-[#5e5b56] mb-4">
           <span>📍 {mountain.location}</span>
           <span>⛰ {mountain.elevation}</span>
         </div>
@@ -46,25 +42,17 @@ function MountainCard({ mountain }: { mountain: Mountain }) {
               transition={{ duration: 0.4 }}
               className="overflow-hidden"
             >
-              <p className="text-sm text-white/60 leading-relaxed mb-4">
-                {mountain.description}
-              </p>
-              <div className="p-4 rounded-xl bg-[#7a9a8a]/5 border border-[#7a9a8a]/10">
-                <span className="text-xs text-[#7a9a8a]/40 tracking-[0.2em] uppercase">
-                  道教地位
-                </span>
-                <p className="text-sm text-[#c4d4c8]/70 mt-1">
-                  {mountain.significance}
-                </p>
+              <p className="text-sm text-[#96918a] leading-relaxed mb-4">{mountain.description}</p>
+              <div className="card-highlight !p-4">
+                <span className="text-xs text-[#5e5b56] tracking-[0.2em] uppercase">道教地位</span>
+                <p className="text-sm text-[#c4d4c8]/60 mt-1">{mountain.significance}</p>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
 
         {!isExpanded && (
-          <p className="text-xs text-white/15 mt-2">
-            点击了解更多...
-          </p>
+          <p className="text-xs text-[#5e5b56] mt-2">点击了解更多...</p>
         )}
       </div>
     </motion.div>
@@ -75,9 +63,10 @@ export default function TaoistCulture() {
   return (
     <section
       id="taoist-culture"
-      className="relative min-h-screen bg-black py-32 px-6"
+      className="relative min-h-screen py-32 px-6"
+      style={{ background: "#0b0b0a" }}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(122,154,138,0.03)_0%,transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(122,154,138,0.02)_0%,transparent_70%)]" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         <SectionTitle

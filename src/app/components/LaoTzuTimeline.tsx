@@ -6,13 +6,7 @@ import SectionTitle from "./shared/SectionTitle";
 import { timelineEvents } from "@/lib/timeline";
 import type { TimelineEvent } from "@/lib/timeline";
 
-function TimelineItem({
-  event,
-  index,
-}: {
-  event: TimelineEvent;
-  index: number;
-}) {
+function TimelineItem({ event, index }: { event: TimelineEvent; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -20,19 +14,11 @@ function TimelineItem({
   });
 
   const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7], [0.3, 1, 1]);
-  const x = useTransform(
-    scrollYProgress,
-    [0, 0.5],
-    [index % 2 === 0 ? -60 : 60, 0]
-  );
+  const x = useTransform(scrollYProgress, [0, 0.5], [index % 2 === 0 ? -60 : 60, 0]);
   const scale = useTransform(scrollYProgress, [0, 0.5], [0.9, 1]);
 
   const stageColors: Record<string, string> = {
-    birth: "#7a9a8a",
-    career: "#c4d4c8",
-    writing: "#e8efe8",
-    departure: "#8a9a7a",
-    legacy: "#6a8a7a",
+    birth: "#7a9a8a", career: "#c4d4c8", writing: "#b8a080", departure: "#96918a", legacy: "#7a9a8a",
   };
 
   const color = stageColors[event.stage] || "#7a9a8a";
@@ -41,36 +27,20 @@ function TimelineItem({
     <motion.div
       ref={ref}
       style={{ opacity, x, scale }}
-      className={`flex items-center gap-8 mb-24 ${
-        index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-      }`}
+      className={`flex items-center gap-8 mb-24 ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}
     >
-      {/* 内容卡 */}
-      <div className="flex-1 p-6 md:p-8 rounded-2xl bg-white/[0.02] border border-white/[0.04] hover:border-white/[0.08] transition-all duration-500">
-        <span
-          className="text-xs tracking-[0.2em] uppercase mb-2 block"
-          style={{ color }}
-        >
+      <div className="flex-1 card !p-6 md:!p-8">
+        <span className="text-xs tracking-[0.2em] uppercase mb-2 block" style={{ color }}>
           {event.year}
         </span>
-        <h3 className="text-xl md:text-2xl text-white/90 mb-1">
-          {event.chineseTitle}
-        </h3>
-        <p className="text-sm text-[#7a9a8a]/50 mb-3 font-light">
-          {event.title}
-        </p>
-        <p className="text-sm text-white/60 leading-relaxed">
-          {event.description}
-        </p>
+        <h3 className="text-xl md:text-2xl text-[#e8e4df]/80 mb-1">{event.chineseTitle}</h3>
+        <p className="text-sm text-[#5e5b56] mb-3 font-light">{event.title}</p>
+        <p className="text-sm text-[#96918a] leading-relaxed">{event.description}</p>
       </div>
 
-      {/* 时间轴节点 */}
       <div className="hidden md:flex flex-col items-center">
-        <div
-          className="w-3 h-3 rounded-full"
-          style={{ backgroundColor: color }}
-        />
-        <div className="w-px h-16 bg-gradient-to-b from-current to-transparent mt-2 opacity-20" />
+        <div className="w-3 h-3 rounded-full" style={{ backgroundColor: color }} />
+        <div className="w-px h-16 bg-gradient-to-b from-current to-transparent mt-2 opacity-15" />
       </div>
 
       <div className="hidden md:block flex-1" />
@@ -82,9 +52,10 @@ export default function LaoTzuTimeline() {
   return (
     <section
       id="laotzu-timeline"
-      className="relative min-h-screen bg-[#020405] py-32 px-6"
+      className="relative min-h-screen py-32 px-6"
+      style={{ background: "#0b0b0a" }}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(122,154,138,0.03)_0%,transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(122,154,138,0.02)_0%,transparent_70%)]" />
 
       <div className="max-w-5xl mx-auto relative z-10">
         <SectionTitle
@@ -94,8 +65,7 @@ export default function LaoTzuTimeline() {
         />
 
         <div className="relative">
-          {/* 中央时间线 */}
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#7a9a8a]/20 to-transparent" />
+          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#7a9a8a]/10 to-transparent" />
 
           {timelineEvents.map((event, i) => (
             <TimelineItem key={i} event={event} index={i} />

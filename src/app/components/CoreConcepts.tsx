@@ -7,11 +7,7 @@ import { concepts } from "@/lib/concepts";
 import type { Concept } from "@/lib/concepts";
 
 const conceptIcons: Record<string, string> = {
-  dao: "☯",
-  de: "⚘",
-  "wu-wei": "☯",
-  "soft-hard": "☬",
-  "tian-ren-he-yi": "☯",
+  dao: "☯", de: "⚘", "wu-wei": "☯", "soft-hard": "☬", "tian-ren-he-yi": "☯",
 };
 
 function ConceptDetail({ concept }: { concept: Concept }) {
@@ -30,7 +26,7 @@ function ConceptDetail({ concept }: { concept: Concept }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-      className="mt-12 p-8 rounded-3xl bg-white/[0.02] border border-white/[0.04]"
+      className="mt-12 card !p-8"
     >
       <div className="flex gap-3 mb-6">
         {tabs.map((tab) => (
@@ -39,8 +35,8 @@ function ConceptDetail({ concept }: { concept: Concept }) {
             onClick={() => setActiveTab(tab.key)}
             className={`px-4 py-2 rounded-full text-xs transition-all ${
               activeTab === tab.key
-                ? "bg-[#7a9a8a]/15 text-[#c4d4c8] border border-[#7a9a8a]/30"
-                : "text-white/30 hover:text-white/60"
+                ? "bg-[#7a9a8a]/10 text-[#c4d4c8] border border-[#7a9a8a]/20"
+                : "btn-ghost"
             }`}
           >
             {tab.label}
@@ -57,26 +53,18 @@ function ConceptDetail({ concept }: { concept: Concept }) {
           transition={{ duration: 0.3 }}
         >
           {activeTab === "classicQuote" && (
-            <blockquote className="border-l-2 border-[#7a9a8a]/30 pl-6 py-2">
-              <p className="text-lg text-[#c4d4c8]/90 leading-relaxed">
-                {concept.classicQuote}
-              </p>
+            <blockquote className="border-l-2 border-[#7a9a8a]/20 pl-6 py-2">
+              <p className="text-lg text-[#c4d4c8]/80 leading-relaxed">{concept.classicQuote}</p>
             </blockquote>
           )}
           {activeTab === "modernCase" && (
-            <p className="text-sm text-white/70 leading-relaxed">
-              {concept.modernCase}
-            </p>
+            <p className="text-sm text-[#96918a] leading-relaxed">{concept.modernCase}</p>
           )}
           {activeTab === "businessCase" && (
-            <p className="text-sm text-white/70 leading-relaxed">
-              {concept.businessCase}
-            </p>
+            <p className="text-sm text-[#96918a] leading-relaxed">{concept.businessCase}</p>
           )}
           {activeTab === "lifeCase" && (
-            <p className="text-sm text-white/70 leading-relaxed">
-              {concept.lifeCase}
-            </p>
+            <p className="text-sm text-[#96918a] leading-relaxed">{concept.lifeCase}</p>
           )}
         </motion.div>
       </AnimatePresence>
@@ -90,9 +78,10 @@ export default function CoreConcepts() {
   return (
     <section
       id="core-concepts"
-      className="relative min-h-screen bg-black py-32 px-6"
+      className="relative min-h-screen py-32 px-6"
+      style={{ background: "#0b0b0a" }}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(122,154,138,0.04)_0%,transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(122,154,138,0.03)_0%,transparent_70%)]" />
 
       <div className="max-w-5xl mx-auto relative z-10">
         <SectionTitle
@@ -101,7 +90,6 @@ export default function CoreConcepts() {
           subtitle="点击每个圆环，探索道的智慧"
         />
 
-        {/* 五个发光圆环 */}
         <div className="flex flex-wrap justify-center gap-8 md:gap-12">
           {concepts.map((concept, i) => (
             <motion.button
@@ -112,37 +100,28 @@ export default function CoreConcepts() {
               transition={{ duration: 0.5, delay: i * 0.1 }}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() =>
-                setActiveConcept(
-                  activeConcept?.id === concept.id ? null : concept
-                )
-              }
+              onClick={() => setActiveConcept(activeConcept?.id === concept.id ? null : concept)}
               className="group relative"
             >
-              {/* 光晕 */}
               <div
                 className={`absolute inset-0 rounded-full blur-2xl transition-all duration-500 ${
                   activeConcept?.id === concept.id
-                    ? "bg-[#7a9a8a]/20 scale-125"
-                    : "bg-[#7a9a8a]/5 group-hover:bg-[#7a9a8a]/10"
+                    ? "bg-[#7a9a8a]/15 scale-125"
+                    : "bg-[#7a9a8a]/3 group-hover:bg-[#7a9a8a]/8"
                 }`}
               />
-
-              {/* 圆环 */}
               <div
                 className={`relative w-32 h-32 md:w-40 md:h-40 rounded-full flex flex-col items-center justify-center border transition-all duration-500 ${
                   activeConcept?.id === concept.id
-                    ? "border-[#7a9a8a]/50 bg-white/[0.04] scale-110"
-                    : "border-white/[0.06] bg-white/[0.01] group-hover:border-[#7a9a8a]/25"
+                    ? "border-[#7a9a8a]/30 bg-[#111110] scale-110"
+                    : "border-white/[0.05] bg-[#111110] group-hover:border-[#7a9a8a]/20"
                 }`}
               >
-                <span className="text-2xl mb-1 opacity-50">
-                  {conceptIcons[concept.id]}
-                </span>
-                <span className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-[#7a9a8a]">
+                <span className="text-2xl mb-1 opacity-40">{conceptIcons[concept.id]}</span>
+                <span className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#e8e4df] to-[#7a9a8a]">
                   {concept.chinese}
                 </span>
-                <span className="text-[10px] text-[#7a9a8a]/40 mt-1 tracking-wider">
+                <span className="text-[10px] text-[#5e5b56] mt-1 tracking-wider">
                   {concept.english}
                 </span>
               </div>
@@ -150,7 +129,6 @@ export default function CoreConcepts() {
           ))}
         </div>
 
-        {/* 详情展开 */}
         <AnimatePresence>
           {activeConcept && <ConceptDetail concept={activeConcept} />}
         </AnimatePresence>

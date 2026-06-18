@@ -18,9 +18,13 @@ export default function Hero() {
   const textOpacity = useTransform(scrollYProgress, [0, 0.3, 1], [1, 0.5, 0]);
 
   const [isMounted, setIsMounted] = useState(false);
+  const [heroInput, setHeroInput] = useState("");
   useEffect(() => setIsMounted(true), []);
 
-  const scrollToNext = () => {
+  const handleAskLaoTzu = () => {
+    const q = heroInput.trim();
+    if (!q) return;
+    sessionStorage.setItem("pendingOracleQuestion", q);
     document
       .getElementById("ai-oracle")
       ?.scrollIntoView({ behavior: "smooth" });
@@ -30,7 +34,8 @@ export default function Hero() {
     <section
       id="hero"
       ref={containerRef}
-      className="relative h-screen w-full overflow-hidden bg-black"
+      className="relative h-screen w-full overflow-hidden"
+      style={{ background: "#0b0b0a" }}
     >
       {/* Three.js 粒子太极 */}
       <motion.div
@@ -49,10 +54,10 @@ export default function Hero() {
       </motion.div>
 
       {/* 渐变暗角 */}
-      <div className="absolute inset-0 z-20 pointer-events-none bg-radial from-transparent via-transparent to-black/80" />
+      <div className="absolute inset-0 z-20 pointer-events-none bg-radial from-transparent via-transparent to-[#0b0b0a]/80" />
 
       {/* 光晕 */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(122,154,138,0.08)_0%,transparent_70%)] pointer-events-none z-15" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(122,154,138,0.06)_0%,transparent_70%)] pointer-events-none z-15" />
 
       {/* 文字层 */}
       <motion.div
@@ -64,40 +69,75 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.5, ease: [0.25, 0.1, 0.25, 1], delay: 0.5 }}
-          className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-[0.3em] text-transparent bg-clip-text bg-gradient-to-b from-white via-[#c4d4c8] to-[#7a9a8a] mb-8"
+          className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-[0.05em] text-transparent bg-clip-text bg-gradient-to-b from-[#e8e4df] via-[#c4d4c8] to-[#7a9a8a] mb-6"
           style={{ fontFamily: "var(--font-tao), serif" }}
         >
-          道可道
-          <br />
-          非常道
+          问老子。
         </motion.h1>
 
-        {/* 英文副标题 */}
+        {/* 副标题 */}
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.5, delay: 1.2 }}
-          className="text-sm md:text-lg text-[#7a9a8a]/70 font-light tracking-[0.25em] uppercase mb-16 text-center max-w-md"
+          className="text-base md:text-xl text-[#96918a] font-light tracking-[0.05em] mb-12 text-center"
         >
-          The Tao that can be spoken
-          <br />
-          is not the eternal Tao
+          你遇到的问题，老子帮你看看。
         </motion.p>
 
-        {/* 按钮 - pointer-events-auto 让按钮可点击 */}
+        {/* 输入框 + 按钮 */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1.8 }}
-          className="pointer-events-auto"
+          className="pointer-events-auto flex flex-col sm:flex-row items-center gap-3"
         >
-          <button
-            onClick={scrollToNext}
-            className="group relative px-10 py-4 bg-white/5 border border-white/10 rounded-full text-white/80 text-sm tracking-[0.2em] uppercase overflow-hidden transition-all duration-500 hover:border-[#7a9a8a]/50 hover:text-white hover:bg-white/10"
+          <input
+            type="text"
+            value={heroInput}
+            onChange={(e) => setHeroInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleAskLaoTzu();
+            }}
+            placeholder="你遇到了什么问题？"
+            className="w-72 md:w-80 px-6 py-4 bg-white/[0.04] border border-white/[0.08] rounded-full text-[#e8e4df]/70 text-sm text-center placeholder:text-[#3a3734] outline-none focus:border-[#7a9a8a]/25 focus:bg-white/[0.06] transition-all duration-500"
+          />
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={handleAskLaoTzu}
+            disabled={!heroInput.trim()}
+            className={`px-8 py-4 rounded-full text-sm tracking-[0.15em] transition-all duration-500 ${
+              heroInput.trim()
+                ? "btn-primary"
+                : "bg-white/[0.02] border border-white/[0.04] text-[#3a3734]"
+            }`}
           >
-            <span className="relative z-10">Begin the Way</span>
-            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-          </button>
+            问老子
+          </motion.button>
+        </motion.div>
+
+        {/* 示例 */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.5, delay: 2.4 }}
+          className="mt-14 text-center pointer-events-none"
+        >
+          <p className="text-xs text-[#5e5b56] mb-2 tracking-[0.1em] uppercase">
+            我问
+          </p>
+          <p className="text-sm text-[#96918a]/70 italic mb-3">
+            &ldquo;工作没有意义怎么办？&rdquo;
+          </p>
+          <p className="text-xs text-[#5e5b56] mb-2 tracking-[0.1em] uppercase">
+            老子说
+          </p>
+          <p className="text-sm text-[#96918a] font-light leading-relaxed">
+            树不会因为明天落叶，
+            <br />
+            今天就停止生长。
+          </p>
         </motion.div>
       </motion.div>
 
@@ -117,7 +157,7 @@ export default function Hero() {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          className="text-[#7a9a8a]/40"
+          className="text-[#5e5b56]"
         >
           <path
             d="M12 5v14M5 12l7 7 7-7"

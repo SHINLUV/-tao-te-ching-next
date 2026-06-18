@@ -16,10 +16,7 @@ export default function FortuneSticks() {
   const handleDraw = async () => {
     setPhase("drawing");
     setResult(null);
-
-    // 抽签仪式动画时间
     await new Promise((r) => setTimeout(r, 3200));
-
     const stick = drawFortuneStick();
     setResult(stick);
     setPhase("result");
@@ -50,19 +47,19 @@ export default function FortuneSticks() {
   };
 
   const levelConfig: Record<string, { color: string; bg: string }> = {
-    上上: { color: "#c9a96e", bg: "rgba(201,169,110,0.08)" },
-    上: { color: "#7a9a8a", bg: "rgba(122,154,138,0.08)" },
-    中: { color: "#a8c8b8", bg: "rgba(168,200,184,0.06)" },
-    下: { color: "#c4d4c8", bg: "rgba(196,212,200,0.04)" },
+    上上: { color: "#b8a080", bg: "rgba(184,160,128,0.08)" },
+    上:   { color: "#7a9a8a", bg: "rgba(122,154,138,0.08)" },
+    中:   { color: "#c4d4c8", bg: "rgba(196,212,200,0.06)" },
+    下:   { color: "#96918a", bg: "rgba(150,145,138,0.04)" },
   };
 
   return (
     <section
       id="fortune-sticks"
-      className="relative min-h-screen bg-[#020405] py-32 px-6 overflow-hidden"
+      className="relative min-h-screen py-32 px-6 overflow-hidden"
+      style={{ background: "#0b0b0a" }}
     >
-      {/* 背景 */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(122,154,138,0.04)_0%,transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(122,154,138,0.03)_0%,transparent_70%)]" />
 
       <div className="max-w-3xl mx-auto relative z-10">
         <SectionTitle
@@ -84,18 +81,16 @@ export default function FortuneSticks() {
               {/* 八卦装饰 */}
               <div className="relative w-40 h-40 mb-12">
                 <motion.div
-                  className="absolute inset-0 rounded-full border border-[#7a9a8a]/10"
+                  className="absolute inset-0 rounded-full border border-[#7a9a8a]/8"
                   animate={{ rotate: 360 }}
                   transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
                 >
-                  {/* 八卦符号 - 简化线条 */}
                   {Array.from({ length: 8 }).map((_, i) => (
                     <div
                       key={i}
-                      className="absolute w-px h-4 bg-[#7a9a8a]/10"
+                      className="absolute w-px h-4 bg-[#7a9a8a]/8"
                       style={{
-                        left: "50%",
-                        top: "2px",
+                        left: "50%", top: "2px",
                         transform: `rotate(${i * 45}deg) translateY(-70px)`,
                         transformOrigin: "center center",
                       }}
@@ -103,19 +98,18 @@ export default function FortuneSticks() {
                   ))}
                 </motion.div>
                 <motion.div
-                  className="absolute inset-4 rounded-full border border-[#7a9a8a]/15"
+                  className="absolute inset-4 rounded-full border border-[#7a9a8a]/10"
                   animate={{ rotate: -360 }}
                   transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
                 />
                 <motion.div
-                  className="absolute inset-8 rounded-full border border-[#7a9a8a]/20"
+                  className="absolute inset-8 rounded-full border border-[#7a9a8a]/15"
                   animate={{ rotate: 360 }}
                   transition={{ repeat: Infinity, duration: 10, ease: "linear" }}
                 />
-                {/* 中心 */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <motion.div
-                    className="text-4xl opacity-20"
+                    className="text-4xl opacity-15"
                     animate={{ rotate: -360 }}
                     transition={{ repeat: Infinity, duration: 30, ease: "linear" }}
                   >
@@ -124,21 +118,20 @@ export default function FortuneSticks() {
                 </div>
               </div>
 
-              <p className="text-sm text-[#7a9a8a]/30 text-center max-w-md mb-10 leading-relaxed">
+              <p className="text-sm text-[#5e5b56] text-center max-w-md mb-10 leading-relaxed">
                 八十一签，每一签对应《道德经》一章
                 <br />
                 以虔诚之心求道，以智慧之眼观签
               </p>
 
-              {/* 抽签按钮 */}
+              {/* 抽签按钮 — 移除光扫效果 */}
               <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={handleDraw}
-                className="group relative px-16 py-5 bg-white/[0.03] border border-[#7a9a8a]/20 rounded-full text-[#c4d4c8] text-lg tracking-[0.2em] overflow-hidden transition-all duration-500 hover:border-[#7a9a8a]/50 hover:bg-white/[0.06]"
+                className="btn-primary !text-base !tracking-[0.2em] !px-16 !py-4"
               >
-                <span className="relative z-10">问道抽签</span>
-                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-[#7a9a8a]/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                问道抽签
               </motion.button>
             </motion.div>
           )}
@@ -152,81 +145,57 @@ export default function FortuneSticks() {
               exit={{ opacity: 0 }}
               className="flex flex-col items-center py-20"
             >
-              {/* 八卦旋转动画 */}
               <div className="relative w-72 h-72 mb-12">
-                {/* 八卦外圈 */}
                 <motion.div
-                  className="absolute inset-0 rounded-full border-2 border-[#7a9a8a]/15"
+                  className="absolute inset-0 rounded-full border-2 border-[#7a9a8a]/10"
                   animate={{
-                    rotate: [0, 720],
-                    scale: [1, 1.1, 1],
-                    opacity: [1, 0.6, 1],
+                    rotate: [0, 720], scale: [1, 1.1, 1], opacity: [1, 0.6, 1],
                   }}
                   transition={{ duration: 3, ease: "easeInOut" }}
                 />
-
-                {/* 中圈 - 反向 */}
                 <motion.div
-                  className="absolute inset-8 rounded-full border border-[#7a9a8a]/20"
-                  animate={{
-                    rotate: [0, -540],
-                    scale: [1, 0.9, 1],
-                  }}
+                  className="absolute inset-8 rounded-full border border-[#7a9a8a]/15"
+                  animate={{ rotate: [0, -540], scale: [1, 0.9, 1] }}
                   transition={{ duration: 3, ease: "easeInOut" }}
                 />
-
-                {/* 内圈 */}
                 <motion.div
-                  className="absolute inset-16 rounded-full border border-[#7a9a8a]/10"
+                  className="absolute inset-16 rounded-full border border-[#7a9a8a]/8"
                   animate={{ rotate: [0, 360] }}
                   transition={{ duration: 3, ease: "easeInOut" }}
                 />
-
-                {/* 扩散粒子 */}
                 {Array.from({ length: 24 }).map((_, i) => (
                   <motion.div
                     key={i}
                     className="absolute w-1.5 h-1.5 rounded-full bg-[#7a9a8a]"
-                    style={{
-                      left: "50%",
-                      top: "50%",
-                    }}
+                    style={{ left: "50%", top: "50%" }}
                     animate={{
                       x: [0, Math.cos((i / 24) * Math.PI * 2) * 120],
                       y: [0, Math.sin((i / 24) * Math.PI * 2) * 120],
-                      opacity: [0.8, 0],
-                      scale: [1, 0],
+                      opacity: [0.8, 0], scale: [1, 0],
                     }}
-                    transition={{
-                      duration: 2.5,
-                      delay: i * 0.08,
-                      ease: "easeOut",
-                    }}
+                    transition={{ duration: 2.5, delay: i * 0.08, ease: "easeOut" }}
                   />
                 ))}
-
-                {/* 中心太极 */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <motion.div
                     animate={{ rotate: [0, 1080] }}
                     transition={{ duration: 3, ease: "easeInOut" }}
-                    className="text-6xl opacity-20"
+                    className="text-6xl opacity-15"
                   >
                     ☯
                   </motion.div>
                 </div>
               </div>
 
-              {/* 状态文字 */}
               <motion.div
-                animate={{ opacity: [0.3, 0.8, 0.3] }}
+                animate={{ opacity: [0.3, 0.7, 0.3] }}
                 transition={{ repeat: Infinity, duration: 2 }}
                 className="text-center"
               >
-                <p className="text-lg text-[#7a9a8a]/50 tracking-[0.2em]">
+                <p className="text-base text-[#7a9a8a]/40 tracking-[0.2em]">
                   八卦转动 · 道启灵签
                 </p>
-                <p className="text-xs text-[#7a9a8a]/20 mt-2">心诚则灵</p>
+                <p className="text-xs text-[#5e5b56] mt-2">心诚则灵</p>
               </motion.div>
             </motion.div>
           )}
@@ -239,7 +208,6 @@ export default function FortuneSticks() {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8 }}
             >
-              {/* 签级 */}
               <motion.div
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
@@ -268,11 +236,10 @@ export default function FortuneSticks() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                className="p-8 md:p-10 rounded-3xl bg-white/[0.02] border border-white/[0.04] backdrop-blur-sm mb-6"
+                className="card backdrop-blur-sm mb-6 !p-8 md:!p-10"
               >
-                {/* 签文原文 */}
                 <div className="mb-8 text-center">
-                  <p className="text-xs text-[#7a9a8a]/30 tracking-[0.15em] uppercase mb-4">
+                  <p className="text-xs text-[#5e5b56] tracking-[0.15em] uppercase mb-4">
                     签 文
                   </p>
                   <p
@@ -284,52 +251,36 @@ export default function FortuneSticks() {
                 </div>
 
                 <div className="flex items-center gap-3 mb-6">
-                  <span className="flex-1 h-px bg-[#7a9a8a]/10" />
-                  <span className="text-xs text-[#7a9a8a]/20">✧</span>
-                  <span className="flex-1 h-px bg-[#7a9a8a]/10" />
+                  <span className="flex-1 h-px bg-white/[0.04]" />
+                  <span className="text-xs text-[#5e5b56]">✧</span>
+                  <span className="flex-1 h-px bg-white/[0.04]" />
                 </div>
 
-                {/* 签意 */}
                 <div className="mb-6">
-                  <p className="text-xs text-[#7a9a8a]/30 tracking-[0.1em] mb-2 uppercase">
-                    签 意
-                  </p>
-                  <p className="text-sm text-white/60 leading-relaxed">
-                    {result.meaning}
-                  </p>
+                  <p className="text-xs text-[#5e5b56] tracking-[0.1em] mb-2 uppercase">签 意</p>
+                  <p className="text-sm text-[#96918a] leading-relaxed">{result.meaning}</p>
                 </div>
 
-                {/* 对应章节 */}
                 <div className="mb-6">
-                  <p className="text-xs text-[#7a9a8a]/30 tracking-[0.1em] mb-2 uppercase">
-                    对应章节
-                  </p>
+                  <p className="text-xs text-[#5e5b56] tracking-[0.1em] mb-2 uppercase">对应章节</p>
                   <div className="flex items-center gap-3">
-                    <span className="px-3 py-1 rounded-full text-xs bg-[#7a9a8a]/10 text-[#7a9a8a]/60 border border-[#7a9a8a]/15">
+                    <span className="px-3 py-1 rounded-full text-xs bg-[#7a9a8a]/8 text-[#7a9a8a]/50 border border-[#7a9a8a]/10">
                       第{result.chapter.id}章
                     </span>
-                    <span className="text-sm text-[#c4d4c8]/60">
+                    <span className="text-sm text-[#c4d4c8]/50">
                       {result.chapter.chineseTitle}
                     </span>
                   </div>
                 </div>
 
-                {/* 现代解释 */}
                 <div className="mb-6">
-                  <p className="text-xs text-[#7a9a8a]/30 tracking-[0.1em] mb-2 uppercase">
-                    现代解释
-                  </p>
-                  <p className="text-sm text-white/50 leading-relaxed">
-                    {result.modernInterpretation}
-                  </p>
+                  <p className="text-xs text-[#5e5b56] tracking-[0.1em] mb-2 uppercase">现代解释</p>
+                  <p className="text-sm text-[#96918a]/80 leading-relaxed">{result.modernInterpretation}</p>
                 </div>
 
-                {/* 建议 */}
                 <div>
-                  <p className="text-xs text-[#7a9a8a]/30 tracking-[0.1em] mb-2 uppercase">
-                    建议
-                  </p>
-                  <p className="text-sm text-white/50 leading-relaxed p-4 rounded-xl bg-white/[0.02] border border-white/[0.03]">
+                  <p className="text-xs text-[#5e5b56] tracking-[0.1em] mb-2 uppercase">建议</p>
+                  <p className="text-sm text-[#96918a]/80 leading-relaxed p-4 card">
                     {result.advice}
                   </p>
                 </div>
@@ -342,10 +293,7 @@ export default function FortuneSticks() {
                 transition={{ delay: 1 }}
                 className="flex justify-center gap-4 flex-wrap"
               >
-                <button
-                  onClick={handleReset}
-                  className="px-8 py-3 rounded-full text-sm bg-white/[0.03] border border-white/[0.06] text-white/50 hover:text-white hover:border-[#7a9a8a]/20 transition-all"
-                >
+                <button onClick={handleReset} className="btn-secondary">
                   再抽一签
                 </button>
                 <button
@@ -356,14 +304,14 @@ export default function FortuneSticks() {
                       );
                     }
                   }}
-                  className="px-8 py-3 rounded-full text-sm bg-white/[0.03] border border-white/[0.06] text-white/50 hover:text-white hover:border-[#7a9a8a]/20 transition-all"
+                  className="btn-secondary"
                 >
                   📋 复制签文
                 </button>
                 <button
                   onClick={handleShare}
                   disabled={isDownloading}
-                  className="px-8 py-3 rounded-full text-sm bg-white/[0.05] border border-[#7a9a8a]/20 text-[#c4d4c8] hover:bg-[#7a9a8a]/10 hover:border-[#7a9a8a]/40 transition-all disabled:opacity-50"
+                  className="btn-primary"
                 >
                   {isDownloading ? "生成中..." : "📤 生成分享海报"}
                 </button>

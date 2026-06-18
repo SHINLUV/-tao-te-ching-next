@@ -8,10 +8,7 @@ import SectionTitle from "./shared/SectionTitle";
 import { generateShareCard, downloadCard } from "@/lib/shareCard";
 
 export default function DailyQuote() {
-  const [quote, setQuote] = useState<{
-    text: string;
-    chapter: Chapter;
-  } | null>(null);
+  const [quote, setQuote] = useState<{ text: string; chapter: Chapter } | null>(null);
   const [copied, setCopied] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
 
@@ -22,9 +19,7 @@ export default function DailyQuote() {
     setCopied(false);
   };
 
-  useEffect(() => {
-    generateQuote();
-  }, []);
+  useEffect(() => { generateQuote(); }, []);
 
   const handleCopy = async () => {
     if (!quote) return;
@@ -34,9 +29,7 @@ export default function DailyQuote() {
       );
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // fallback
-    }
+    } catch {}
   };
 
   const handleShare = async () => {
@@ -44,18 +37,13 @@ export default function DailyQuote() {
     const shareText = `${quote.text}\n\n—— 《道德经》第${quote.chapter.id}章\n\n#道德经 #TaoTeChing`;
     try {
       if (navigator.share) {
-        await navigator.share({
-          title: "每日道语",
-          text: shareText,
-        });
+        await navigator.share({ title: "每日道语", text: shareText });
       } else {
         await navigator.clipboard.writeText(shareText);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
       }
-    } catch {
-      // fallback
-    }
+    } catch {}
   };
 
   const handleGenerateCard = async () => {
@@ -82,37 +70,24 @@ export default function DailyQuote() {
   return (
     <section
       id="daily-quote"
-      className="relative min-h-screen bg-black py-32 px-6 flex items-center"
+      className="relative min-h-screen py-32 px-6 flex items-center"
+      style={{ background: "#0b0b0a" }}
     >
       {/* 动态水墨扩散背景 */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px]"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.05, 0.08, 0.05],
-          }}
-          transition={{
-            repeat: Infinity,
-            duration: 8,
-            ease: "easeInOut",
-          }}
+          animate={{ scale: [1, 1.2, 1], opacity: [0.03, 0.05, 0.03] }}
+          transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }}
         >
-          <div className="w-full h-full rounded-full bg-[radial-gradient(circle,rgba(122,154,138,0.15)_0%,transparent_60%)] blur-3xl" />
+          <div className="w-full h-full rounded-full bg-[radial-gradient(circle,rgba(122,154,138,0.1)_0%,transparent_60%)] blur-3xl" />
         </motion.div>
         <motion.div
           className="absolute top-[30%] left-[20%] w-[500px] h-[500px]"
-          animate={{
-            scale: [1.2, 1, 1.2],
-            opacity: [0.03, 0.06, 0.03],
-          }}
-          transition={{
-            repeat: Infinity,
-            duration: 10,
-            ease: "easeInOut",
-          }}
+          animate={{ scale: [1.2, 1, 1.2], opacity: [0.02, 0.04, 0.02] }}
+          transition={{ repeat: Infinity, duration: 10, ease: "easeInOut" }}
         >
-          <div className="w-full h-full rounded-full bg-[radial-gradient(circle,rgba(196,212,200,0.1)_0%,transparent_60%)] blur-3xl" />
+          <div className="w-full h-full rounded-full bg-[radial-gradient(circle,rgba(196,212,200,0.08)_0%,transparent_60%)] blur-3xl" />
         </motion.div>
       </div>
 
@@ -131,7 +106,7 @@ export default function DailyQuote() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-            className="p-10 md:p-16 rounded-3xl bg-white/[0.02] border border-white/[0.04] backdrop-blur-sm"
+            className="card backdrop-blur-sm !p-10 md:!p-16"
           >
             <motion.p
               initial={{ opacity: 0 }}
@@ -149,19 +124,18 @@ export default function DailyQuote() {
               transition={{ delay: 0.6 }}
               className="flex items-center justify-center gap-4 mb-4"
             >
-              <span className="w-8 h-px bg-[#7a9a8a]/30" />
-              <span className="text-sm text-[#7a9a8a]/50">
+              <span className="w-8 h-px bg-white/[0.06]" />
+              <span className="text-sm text-[#5e5b56]">
                 《道德经》第{quote.chapter.id}章 · {quote.chapter.chineseTitle}
               </span>
-              <span className="w-8 h-px bg-[#7a9a8a]/30" />
+              <span className="w-8 h-px bg-white/[0.06]" />
             </motion.div>
 
-            {/* 章节解释摘要 */}
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.9 }}
-              className="text-xs text-[#7a9a8a]/25 max-w-md mx-auto leading-relaxed"
+              className="text-xs text-[#5e5b56] max-w-md mx-auto leading-relaxed"
             >
               {quote.chapter.interpretation.slice(0, 100)}...
             </motion.p>
@@ -170,28 +144,19 @@ export default function DailyQuote() {
 
         {/* 操作按钮 */}
         <div className="flex justify-center gap-4 mt-12 flex-wrap">
-          <button
-            onClick={generateQuote}
-            className="px-8 py-3 rounded-full text-sm bg-white/[0.03] border border-white/[0.06] text-white/60 hover:text-white hover:border-[#7a9a8a]/30 transition-all"
-          >
+          <button onClick={generateQuote} className="btn-secondary">
             ✨ 再来一句
           </button>
-          <button
-            onClick={handleCopy}
-            className="px-8 py-3 rounded-full text-sm bg-white/[0.03] border border-white/[0.06] text-white/60 hover:text-white hover:border-[#7a9a8a]/30 transition-all"
-          >
+          <button onClick={handleCopy} className="btn-secondary">
             {copied ? "✓ 已复制" : "📋 复制"}
           </button>
-          <button
-            onClick={handleShare}
-            className="px-8 py-3 rounded-full text-sm bg-white/[0.03] border border-white/[0.06] text-white/60 hover:text-white hover:border-[#7a9a8a]/30 transition-all"
-          >
+          <button onClick={handleShare} className="btn-secondary">
             📤 分享
           </button>
           <button
             onClick={handleGenerateCard}
             disabled={isDownloading}
-            className="px-8 py-3 rounded-full text-sm bg-white/[0.05] border border-[#7a9a8a]/20 text-[#c4d4c8] hover:bg-[#7a9a8a]/10 hover:border-[#7a9a8a]/40 transition-all disabled:opacity-50"
+            className="btn-primary"
           >
             {isDownloading ? "生成中..." : "🖼️ 生成海报"}
           </button>

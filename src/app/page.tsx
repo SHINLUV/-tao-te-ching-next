@@ -48,7 +48,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="bg-black text-white overflow-x-hidden">
+    <main className="text-[#e8e4df] overflow-x-hidden" style={{ background: "#0b0b0a" }}>
       {/* 全局鼠标粒子 - 固定层 */}
       <div className="fixed inset-0 z-0 pointer-events-none opacity-40">
         {isMounted && (

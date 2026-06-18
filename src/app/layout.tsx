@@ -2,37 +2,33 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "道德经 · 问道 — AI道家智慧指引",
+  title: "DaoFlow · 问老子",
   description:
-    "以《道德经》智慧解答人生困惑。AI问道、道家灵签、每日道语——东方哲学遇见未来科技。The Tao that can be spoken is not the eternal Tao.",
+    "你遇到的问题，老子帮你看看。DaoFlow — AI时代的东方智慧平台。",
   keywords: [
+    "问老子",
+    "DaoFlow",
     "道德经",
-    "Tao Te Ching",
-    "AI问道",
-    "道家智慧",
     "老子",
-    "Lao Tzu",
-    "道教",
-    "Taoism",
-    "灵签",
-    "每日道语",
+    "道家智慧",
+    "AI问答",
     "东方哲学",
-    "冥想",
-    "中国文化",
-    "AI oracle",
+    "Tao Te Ching",
+    "Lao Tzu",
+    "Taoism",
   ],
   openGraph: {
-    title: "道德经 · 问道 — AI道家智慧指引",
+    title: "DaoFlow · 问老子 — AI东方智慧",
     description:
-      "以《道德经》智慧解答人生困惑。AI问道、道家灵签、每日道语——东方哲学遇见未来科技。",
+      "你遇到的问题，老子帮你看看。以道家智慧解答人生困惑。",
     type: "website",
     locale: "zh_CN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "道德经 · 问道 — AI道家智慧",
+    title: "DaoFlow · 问老子",
     description:
-      "以《道德经》智慧解答人生困惑。AI问道、道家灵签、每日道语——东方哲学遇见未来科技。",
+      "你遇到的问题，老子帮你看看。",
   },
   robots: "index, follow",
 };
